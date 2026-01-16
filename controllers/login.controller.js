@@ -25,7 +25,7 @@ const login = async (req, res) => {
       { expiresIn: "1h" }
     );
 
-    return res.status(200).json({ token, role: employee.role });
+    return res.status(200).json({ token, role: employee.role, employeeId: employee.id });
   } catch (error) {
     console.error(error);
     return res.status(500).json({ message: "Internal server error" });
