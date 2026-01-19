@@ -1,6 +1,7 @@
 const { where } = require("sequelize");
 const { Employees } = require("../../models");
 const { getPresignedGetUrl } = require("../url.controller");
+const searchSortFilter = require("../../services/SearcSortFilter");
 
 
 const createEmployee = async (req, res) => {
@@ -60,55 +61,71 @@ const createEmployee = async (req, res) => {
 };
 
 
+// const getAll = async (req, res) => {
+//   try {
+//     const users = await Employees.findAll({
+//       attributes: { exclude: ["password"] },
+//     });
+
+//     const usersWithPresignedUrls = await Promise.all(
+//       users.map(async (user) => {
+//         const userData = user.toJSON();
+//         if (userData.profileImageUrl) {
+//           userData.profileImageUrl = await getPresignedGetUrl(userData.profileImageUrl);
+//         }
+//         return userData;
+//       })
+//     );
+
+//     const totalEmployees = await Employees.count();
+
+//     const totalActiveEmployees = await Employees.count({
+//       where: { status: "CURRENT" },
+//     });
+
+//     const totalDepartments = await Employees.count({
+//       distinct: true,
+//       col: "department",
+//     });
+
+//     const thirtyDaysAgo = new Date();
+//     thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+
+//     const newJoins = await Employees.count({
+//       where: {
+//         joiningDate: {
+//           [require("sequelize").Op.gte]: thirtyDaysAgo,
+//         },
+//       },
+//     });
+
+//     res.status(200).json({
+//       success: true,
+//       data: {
+//         stats: {
+//           totalEmployees,
+//           totalActiveEmployees,
+//           totalDepartments,
+//           newJoinsLast30Days: newJoins,
+//         },
+//         users: usersWithPresignedUrls,
+//       },
+//     });
+//   } catch (error) {
+//     console.error("ADMIN DASH ERROR 👉", error);
+//     res.status(500).json({
+//       success: false,
+//       message: "Internal server error",
+//     });
+//   }
+// };
 const getAll = async (req, res) => {
   try {
-    const users = await Employees.findAll({
-      attributes: { exclude: ["password"] },
-    });
-
-    const usersWithPresignedUrls = await Promise.all(
-      users.map(async (user) => {
-        const userData = user.toJSON();
-        if (userData.profileImageUrl) {
-          userData.profileImageUrl = await getPresignedGetUrl(userData.profileImageUrl);
-        }
-        return userData;
-      })
-    );
-
-    const totalEmployees = await Employees.count();
-
-    const totalActiveEmployees = await Employees.count({
-      where: { status: "CURRENT" },
-    });
-
-    const totalDepartments = await Employees.count({
-      distinct: true,
-      col: "department",
-    });
-
-    const thirtyDaysAgo = new Date();
-    thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
-
-    const newJoins = await Employees.count({
-      where: {
-        joiningDate: {
-          [require("sequelize").Op.gte]: thirtyDaysAgo,
-        },
-      },
-    });
+    const result = await searchSortFilter(req.query);
 
     res.status(200).json({
       success: true,
-      data: {
-        stats: {
-          totalEmployees,
-          totalActiveEmployees,
-          totalDepartments,
-          newJoinsLast30Days: newJoins,
-        },
-        users: usersWithPresignedUrls,
-      },
+      data: result,
     });
   } catch (error) {
     console.error("ADMIN DASH ERROR 👉", error);
