@@ -1,6 +1,6 @@
 const { Employees } = require("../models");
 const { Op } = require("sequelize");
-const { getPresignedGetUrl } = require("../controllers/url.controller");
+const { getPresignedGetUrl } = require("../controllers/s3/url.service");
 
 const searchSortFilter = async (query) => {
   const { search, sort, department, designation, page = 1, limit = 10 } = query;
