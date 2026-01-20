@@ -1,4 +1,4 @@
-const { login } = require('../controllers/auth/login.controller');
+const { login } = require('../resources/auth/login.controller');
 const express = require('express');
 const router = express.Router();
 router.post('/login', login);

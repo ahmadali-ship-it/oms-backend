@@ -1,9 +1,9 @@
 const { Employees } = require("../models");
 const { Op } = require("sequelize");
-const { getPresignedGetUrl } = require("../controllers/s3/url.service");
+const { getPresignedGetUrl } = require("../resources/s3/url.service");
 
 const searchSortFilter = async (query) => {
-  const { search, sort, department, designation, page = 1, limit = 10 } = query;
+  const { search, sort, sortOrder, department, designation, page = 1, limit = 10 } = query;
 
   // Build where clause for search
   const whereClause = {};
@@ -29,12 +29,15 @@ const searchSortFilter = async (query) => {
 
   if (sort) {
     const sortField = sort.toLowerCase();
+    // Use sortOrder from query, default to ASC if not provided
+    const order = sortOrder && sortOrder.toUpperCase() === "DESC" ? "DESC" : "ASC";
+
     if (sortField === "name") {
-      orderClause.push(["name", "ASC"]);
+      orderClause.push(["name", order]);
     } else if (sortField === "department") {
-      orderClause.push(["department", "ASC"]);
+      orderClause.push(["department", order]);
     } else if (sortField === "joiningdate") {
-      orderClause.push(["joiningDate", "DESC"]);
+      orderClause.push(["joiningDate", order]);
     }
   } else {
     // Default sort by createdAt descending

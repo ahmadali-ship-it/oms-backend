@@ -1,5 +1,5 @@
 const express = require("express");
-const { getAll, getById, delById, updateById, createEmployee, resetPassword } = require("../controllers/admin/adminDash.controller");
+const { getAll, getById, delById, updateById, createEmployee, resetPassword } = require("../resources/admin/adminDash.controller");
 const authMiddleware = require("../middlewares/auth.middleware");
 const { adminMiddleware, adminOrEmployeeMiddleware } = require("../middlewares/role.middleware");
 

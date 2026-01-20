@@ -1,5 +1,5 @@
 const express = require("express");
-const { getPresignedUrl, updateEmployeeProfile, testImageAccess } = require("../controllers/s3/url.controller");
+const { getPresignedUrl, updateEmployeeProfile, testImageAccess } = require("../resources/s3/url.controller");
 const authMiddleware = require("../middlewares/auth.middleware");
 const router = express.Router();
 router.get("/presigned-url", getPresignedUrl);
